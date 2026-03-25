@@ -239,3 +239,83 @@ npm test
 | Import fails with parse error | File content does not match the CSV column set for its folder | Validate headers and sample structures above |
 | Handoff blocked with eligibility error | Payment not VALID or not MATCHED | Check File Details for validation errors; run or re-run matching |
 | Output file not generated | `data/output/` directory missing or not writable | `mkdir -p data/output && chmod 777 data/output` |
+
+---
+
+## Sample Data Files
+
+### BANKPL — `data/input/bankpl/sample_bankpl.csv`
+```csv
+id,payer_id,amount,date,currency,payer_name
+BP001,BA-001,1500.00,2024-01-15,PLN,Acme Corp
+BP002,BA-002,250.50,2024-01-15,EUR,Beta Ltd
+BP003,INVALID,,2024-01-15,PLN,Missing Amount
+```
+
+### PAYPAL — `data/input/paypal/sample_paypal.csv`
+```csv
+id,date,iban,amount,payer_name
+PP001,2024-01-16,PL10105000997603123456789123,300.00,Gamma SA
+PP002,2024-01-16,PL27114020040000300201355387,75.25,Delta Co
+```
+
+### CUSTCAN — `data/input/custcan/sample_custcan.csv`
+```csv
+id,date,taxid,amount,currency,payer_name
+CC001,2024-01-17,1234567890,900.00,PLN,Epsilon LLC
+CC002,2024-01-17,9876543210,450.00,PLN,Zeta GmbH
+```
+
+### Corresponding Billing Accounts (create via API)
+```bash
+# Create BANKPL account
+curl -s -X POST http://localhost:8002/api/v1/billing-accounts \
+  -H "Content-Type: application/json" \
+  -d '{"accountIdentifier":"BA-001","customerName":"Acme Corp","iban":"PL10105000997603123456789123","taxIdentifier":"1234567890","status":"ACTIVE"}'
+
+# Create PAYPAL account
+curl -s -X POST http://localhost:8002/api/v1/billing-accounts \
+  -H "Content-Type: application/json" \
+  -d '{"accountIdentifier":"BA-002","customerName":"Gamma SA","iban":"PL10105000997603123456789123","taxIdentifier":"9999999999","status":"ACTIVE"}'
+```
+
+---
+
+## End-to-End Traceability Scenario
+
+Full trace from source file → payment → match → handoff → output file → logs:
+
+```bash
+# 1. Place sample files in input directories
+mkdir -p data/input/bankpl data/input/paypal data/input/custcan data/output
+
+# 2. Start stack
+cp .env.example .env
+docker compose up -d
+
+# 3. Import files (triggers discovery + import)
+curl -s http://localhost:8001/api/v1/files | jq '.[].id' | head -1 | \
+  xargs -I{} curl -s -X POST http://localhost:8001/api/v1/files/{}/import
+
+# 4. Create a billing account
+curl -s -X POST http://localhost:8002/api/v1/billing-accounts \
+  -H "Content-Type: application/json" \
+  -d '{"accountIdentifier":"BA-001","customerName":"Acme Corp","iban":"PL10105000997603123456789123","taxIdentifier":"1234567890"}'
+
+# 5. Run matching
+curl -s -X POST http://localhost:8002/api/v1/matching/run | jq .
+
+# 6. Get a matched payment ID
+PAYMENT_ID=$(curl -s http://localhost:8001/api/v1/files | jq -r '.[0].payments[0].id // empty')
+
+# 7. Request handoff
+curl -s -X POST http://localhost:8003/api/v1/handoffs \
+  -H "Content-Type: application/json" \
+  -d "{\"paymentId\":\"$PAYMENT_ID\"}" | jq .
+
+# 8. Check output file was created
+ls data/output/
+
+# 9. View application logs
+curl -s "http://localhost:8001/api/v1/logs?outcome=SUCCESS" | jq '.[] | .eventType'
+```

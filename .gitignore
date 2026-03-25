@@ -1,2 +1,53 @@
 .github/
 .vscode/TESTARC.code-workspace
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Spring Boot
+*.log
+spring-shell.log
+
+# Node / npm / React
+node_modules/
+dist/
+build/
+*.local
+.npm
+.pnpm-store/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+*.swo
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+
+# Docker
+*.tar
+
+# Test output
+coverage/
+surefire-reports/
+

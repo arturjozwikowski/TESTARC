@@ -1,0 +1,31 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background: #1a1a1a;
+  padding: 0.75rem 1.5rem;
+}
+
+.navbar-brand {
+  color: #e67e22;
+  font-weight: 700;
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
+.navbar-links {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+.navbar-links a {
+  color: #ecf0f1;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+  color: #e67e22;
+}
