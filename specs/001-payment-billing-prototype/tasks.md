@@ -35,7 +35,9 @@
 - [ ] T007 [P] Create handoff-service schema migration in `services/handoff-service/src/main/resources/db/migration/V3__handoff_init.sql`
 - [ ] T008 Configure shared service settings in `services/import-service/src/main/resources/application.yml`, `services/matching-service/src/main/resources/application.yml`, and `services/handoff-service/src/main/resources/application.yml`
 - [ ] T009 [P] Implement trace ID, structured logging, and CORS configuration in `services/import-service/src/main/java/com/prototype/importservice/config/`, `services/matching-service/src/main/java/com/prototype/matchingservice/config/`, and `services/handoff-service/src/main/java/com/prototype/handoffservice/config/`
+- [ ] T009A [P] Configure Spring Boot Actuator health endpoints in `services/import-service/src/main/resources/application.yml`, `services/matching-service/src/main/resources/application.yml`, and `services/handoff-service/src/main/resources/application.yml`
 - [ ] T010 [P] Establish backend test harness with Testcontainers and MockMvc in `services/import-service/src/test/java/`, `services/matching-service/src/test/java/`, and `services/handoff-service/src/test/java/`
+- [ ] T010A [P] Add health endpoint integration tests in `services/import-service/src/test/java/com/prototype/importservice/integration/`, `services/matching-service/src/test/java/com/prototype/matchingservice/integration/`, and `services/handoff-service/src/test/java/com/prototype/handoffservice/integration/`
 - [ ] T011 Create shared frontend shell and navigation in `frontend/src/components/NavBar.tsx`, `frontend/src/components/ErrorBoundary.tsx`, `frontend/src/components/StatusBadge.tsx`, `frontend/src/components/DataTable.tsx`, and `frontend/src/App.tsx`
 - [ ] T012 [P] Create shared frontend API clients and domain types in `frontend/src/services/importApi.ts`, `frontend/src/services/matchingApi.ts`, `frontend/src/services/handoffApi.ts`, `frontend/src/types/import.ts`, `frontend/src/types/matching.ts`, and `frontend/src/types/handoff.ts`
 
@@ -61,6 +63,7 @@
 - [ ] T017 [P] [US1] Implement CSV profile parsing and conversion in `services/import-service/src/main/java/com/prototype/importservice/format/InputProfileType.java`, `services/import-service/src/main/java/com/prototype/importservice/format/BankplCsvParser.java`, `services/import-service/src/main/java/com/prototype/importservice/format/PaypalCsvParser.java`, `services/import-service/src/main/java/com/prototype/importservice/format/CustcanCsvParser.java`, and `services/import-service/src/main/java/com/prototype/importservice/format/PaymentConverter.java`
 - [ ] T018 [US1] Implement file discovery and profile detection in `services/import-service/src/main/java/com/prototype/importservice/config/FormatProfileConfig.java` and `services/import-service/src/main/java/com/prototype/importservice/service/FileDiscoveryService.java`
 - [ ] T019 [US1] Implement import orchestration, validation, and partial-success persistence in `services/import-service/src/main/java/com/prototype/importservice/service/ImportService.java` and `services/import-service/src/main/java/com/prototype/importservice/service/PaymentValidationService.java`
+- [ ] T019A [US1] Enforce duplicate-import rejection and preserve existing imported records in `services/import-service/src/main/java/com/prototype/importservice/service/ImportService.java`
 - [ ] T020 [US1] Implement import REST endpoints in `services/import-service/src/main/java/com/prototype/importservice/api/FilesController.java`, `services/import-service/src/main/java/com/prototype/importservice/api/ImportController.java`, and `services/import-service/src/main/java/com/prototype/importservice/api/PaymentsController.java`
 - [ ] T021 [US1] Implement files list and file details pages in `frontend/src/pages/FilesListPage.tsx` and `frontend/src/pages/FileDetailsPage.tsx`
 - [ ] T022 [US1] Connect frontend import workflows and DTO mapping in `frontend/src/services/importApi.ts` and `frontend/src/types/import.ts`
@@ -78,13 +81,13 @@
 ### Tests for User Story 2
 
 - [ ] T023 [P] [US2] Add matching-service contract tests for billing account CRUD and match result endpoints in `services/matching-service/src/test/java/com/prototype/matchingservice/api/BillingAccountControllerContractTest.java` and `services/matching-service/src/test/java/com/prototype/matchingservice/api/MatchingControllerContractTest.java`
-- [ ] T024 [P] [US2] Add matching-service integration tests for BANKPL, PAYPAL, and CUSTCAN matching rules in `services/matching-service/src/test/java/com/prototype/matchingservice/integration/MatchingServiceIntegrationTest.java`
+- [ ] T024 [P] [US2] Add matching-service integration tests for BANKPL, PAYPAL, and CUSTCAN matching rules, including normalization-collision handling as `AMBIGUOUS`, in `services/matching-service/src/test/java/com/prototype/matchingservice/integration/MatchingServiceIntegrationTest.java`
 - [ ] T025 [P] [US2] Add frontend tests for billing account management and match-status rendering in `frontend/src/pages/__tests__/BillingAccountsPage.test.tsx` and `frontend/src/pages/__tests__/FileDetailsMatchStatus.test.tsx`
 
 ### Implementation for User Story 2
 
 - [ ] T026 [P] [US2] Create matching domain entities and repositories in `services/matching-service/src/main/java/com/prototype/matchingservice/domain/BillingAccount.java`, `services/matching-service/src/main/java/com/prototype/matchingservice/domain/PaymentMatchResult.java`, `services/matching-service/src/main/java/com/prototype/matchingservice/domain/BillingAccountRepository.java`, and `services/matching-service/src/main/java/com/prototype/matchingservice/domain/PaymentMatchResultRepository.java`
-- [ ] T027 [US2] Implement profile-aware matching logic in `services/matching-service/src/main/java/com/prototype/matchingservice/service/MatchingEngine.java`
+- [ ] T027 [US2] Implement profile-aware matching logic, including handling of data-integrity or normalization collisions as `AMBIGUOUS`, in `services/matching-service/src/main/java/com/prototype/matchingservice/service/MatchingEngine.java`
 - [ ] T028 [US2] Implement billing account CRUD and matching orchestration in `services/matching-service/src/main/java/com/prototype/matchingservice/service/BillingAccountService.java` and `services/matching-service/src/main/java/com/prototype/matchingservice/service/MatchingService.java`
 - [ ] T029 [US2] Implement billing account and matching REST endpoints in `services/matching-service/src/main/java/com/prototype/matchingservice/api/BillingAccountController.java` and `services/matching-service/src/main/java/com/prototype/matchingservice/api/MatchingController.java`
 - [ ] T030 [US2] Implement billing account UI and matching actions in `frontend/src/pages/BillingAccountsPage.tsx`, `frontend/src/services/matchingApi.ts`, and `frontend/src/types/matching.ts`
@@ -109,6 +112,7 @@
 
 - [ ] T034 [P] [US3] Create handoff domain entities and repositories in `services/handoff-service/src/main/java/com/prototype/handoffservice/domain/HandoffRequest.java`, `services/handoff-service/src/main/java/com/prototype/handoffservice/domain/OutputFile.java`, `services/handoff-service/src/main/java/com/prototype/handoffservice/domain/HandoffRequestRepository.java`, and `services/handoff-service/src/main/java/com/prototype/handoffservice/domain/OutputFileRepository.java`
 - [ ] T035 [US3] Implement eligibility evaluation and audit persistence in `services/handoff-service/src/main/java/com/prototype/handoffservice/service/EligibilityChecker.java` and `services/handoff-service/src/main/java/com/prototype/handoffservice/service/HandoffService.java`
+- [ ] T035A [US3] Persist repeated ineligible handoff attempts with `SKIPPED` execution status and no new output file in `services/handoff-service/src/main/java/com/prototype/handoffservice/service/HandoffService.java`
 - [ ] T036 [US3] Implement output file generation in `services/handoff-service/src/main/java/com/prototype/handoffservice/service/OutputFileGenerator.java` and `services/handoff-service/src/main/java/com/prototype/handoffservice/config/OutputPathConfig.java`
 - [ ] T037 [US3] Implement handoff REST endpoints in `services/handoff-service/src/main/java/com/prototype/handoffservice/api/HandoffController.java`, `services/handoff-service/src/main/java/com/prototype/handoffservice/api/OutputFilesController.java`, and `services/handoff-service/src/main/java/com/prototype/handoffservice/api/EligibilityController.java`
 - [ ] T038 [US3] Implement payment detail handoff workflow in `frontend/src/pages/PaymentDetailsPage.tsx`, `frontend/src/services/handoffApi.ts`, and `frontend/src/types/handoff.ts`
@@ -125,8 +129,8 @@
 
 ### Tests for User Story 4
 
-- [ ] T039 [US4] Extend the import-service API contract with a logs endpoint in `specs/001-payment-billing-prototype/contracts/import-service.md`
-- [ ] T040 [P] [US4] Add contract and controller tests for log retrieval in `services/import-service/src/test/java/com/prototype/importservice/api/LogsControllerContractTest.java`
+- [ ] T039 [US4] Add contract tests for logs query parameters and response shape in `services/import-service/src/test/java/com/prototype/importservice/api/LogsControllerContractTest.java`
+- [ ] T040 [P] [US4] Add controller tests for log retrieval in `services/import-service/src/test/java/com/prototype/importservice/api/LogsControllerContractTest.java`
 - [ ] T041 [P] [US4] Add integration tests for application log retrieval and filtering in `services/import-service/src/test/java/com/prototype/importservice/integration/ApplicationLogsIntegrationTest.java`
 - [ ] T042 [P] [US4] Add frontend tests for log browsing in `frontend/src/pages/__tests__/LogsPage.test.tsx`
 

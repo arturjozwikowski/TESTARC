@@ -115,6 +115,8 @@ Get details for a single input file, including all imported payment records asso
 
 Trigger import of payments from the specified input file into the database. Idempotency: a file that has already been imported successfully returns 409.
 
+A repeated import attempt for a file that already completed successfully must not create new payment records and must return 409 Conflict.
+
 **Path parameter**: `fileId` — UUID of the input file to import
 
 **Request**: no body
@@ -208,6 +210,45 @@ Get details for a single imported payment record.
 |------|---------|
 | 200 | Success |
 | 404 | No payment found with the given ID |
+
+---
+
+### GET /logs
+
+List application log events generated across import, matching, and handoff flows.
+
+**Request**: no body
+
+**Query parameters**:
+- `serviceName` (optional): `import-service` | `matching-service` | `handoff-service`
+- `entityType` (optional): `InputFile` | `ImportedPayment` | `BillingAccount` | `HandoffRequest` | `OutputFile`
+- `entityId` (optional): UUID
+- `outcome` (optional): `SUCCESS` | `FAILURE` | `PARTIAL` | `SKIPPED`
+- `from` (optional): ISO 8601 UTC timestamp
+- `to` (optional): ISO 8601 UTC timestamp
+
+**Response 200 OK**:
+```json
+[
+  {
+    "id": "a1000000-0000-0000-0000-000000000001",
+    "eventType": "HANDOFF_SUCCESS",
+    "eventTimestamp": "2026-03-25T16:00:00Z",
+    "serviceName": "handoff-service",
+    "entityType": "ImportedPayment",
+    "entityId": "a1b2c3d4-0000-0000-0000-000000000001",
+    "outcome": "SUCCESS",
+    "message": "Output file generated successfully",
+    "traceId": "trace-001"
+  }
+]
+```
+
+**Status codes**:
+| Code | Meaning |
+|------|---------|
+| 200 | Success |
+| 400 | Invalid filter values |
 
 ---
 

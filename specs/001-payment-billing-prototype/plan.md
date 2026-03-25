@@ -5,7 +5,7 @@
 
 ## Summary
 
-Prototype web application for loading payment files from local folders using three CSV column profiles (BANKPL, PAYPAL, CUSTCAN), converting and validating them into a normalized database structure, matching payments to billing accounts via unique account identifiers, IBANs, or tax identifiers, and generating local output files representing billing handoff. Three independently deployable Spring Boot microservices (import, matching, handoff) communicate only via the shared PostgreSQL database in this prototype and expose REST APIs consumed exclusively by a React/TypeScript frontend. Operators use the browser UI to trigger all processing steps and monitor outcomes.
+Prototype web application for loading payment files from local folders using three CSV column profiles (BANKPL, PAYPAL, CUSTCAN), converting and validating them into a normalized database structure, matching payments to billing accounts via unique account identifiers, IBANs, or tax identifiers, and generating local output files representing billing handoff. Three independently deployable Spring Boot microservices (import, matching, handoff) expose REST APIs to the React/TypeScript frontend. In this prototype, cross-service domain coordination is performed through a documented shared PostgreSQL schema instead of inter-service REST calls. Operators use the browser UI to trigger all processing steps and monitor outcomes.
 
 ## Technical Context
 
@@ -25,15 +25,15 @@ Prototype web application for loading payment files from local folders using thr
 
 | # | Principle | Status | Notes |
 |---|-----------|--------|-------|
-| I | **Service Independence** | ✅ PASS | Three independently deployable Spring Boot JARs; no shared libraries; REST/JSON only for frontend-to-service communication |
+| I | **Service Independence** | ⚠️ JUSTIFIED | Services are independently deployable and testable. Frontend-to-service communication uses REST/JSON, while cross-service domain reads use the documented shared PostgreSQL schema as a prototype-only tradeoff. |
 | II | **API-First Design** | ✅ PASS | OpenAPI-style contracts defined in `contracts/` before implementation; all endpoints versioned under `/api/v1/` |
 | III | **Test-First (NON-NEGOTIABLE)** | ✅ PASS | Integration tests required for all DB operations (Testcontainers) and REST endpoints (MockMvc); TDD workflow enforced |
 | IV | **Database Isolation** | ⚠️ JUSTIFIED | Shared PostgreSQL schema `public` used for prototype (permitted by constitution §IV when documented); see Complexity Tracking |
 | V | **Observability & Reliability** | ✅ PASS | Structured JSON logging (Logback), trace IDs on all requests, `/actuator/health` on every service, React error boundaries, graceful degradation |
 
-**Gate result**: PASS with one documented and justified deviation (Principle IV — shared schema).
+**Gate result**: PASS with two documented and justified prototype deviations (Principles I and IV — shared-schema coordination).
 
-**Post-Phase-1 re-check**: All five gates remain PASS. Shared schema deviation is documented and justified. No new violations introduced by Phase 1 design.
+**Post-Phase-1 re-check**: All five gates remain PASS. Shared-schema coordination and database-isolation deviations are documented and justified. No new violations introduced by Phase 1 design.
 
 ## Project Structure
 
@@ -46,7 +46,7 @@ specs/001-payment-billing-prototype/
 ├── data-model.md        # Phase 1 data model (all tables, ERD, Flyway convention)
 ├── quickstart.md        # Phase 1 runbook (Docker Compose, input file placement, health checks)
 ├── contracts/
-│   ├── import-service.md    # REST contract: file list, file details, trigger import, get payment
+│   ├── import-service.md    # REST contract: file list, file details, trigger import, get payment, logs
 │   ├── matching-service.md  # REST contract: billing account CRUD, run matching, get match result
 │   └── handoff-service.md   # REST contract: request handoff, get status, list output files
 └── tasks.md             # Phase 2 output (/speckit.tasks — NOT created by /speckit.plan)
@@ -60,7 +60,7 @@ services/
 │   ├── src/
 │   │   ├── main/
 │   │   │   ├── java/com/prototype/importservice/
-│   │   │   │   ├── api/         # FilesController, ImportController, PaymentsController
+│   │   │   │   ├── api/         # FilesController, ImportController, PaymentsController, LogsController
 │   │   │   │   ├── domain/      # JPA entities (InputFile, ImportedPayment), Spring Data repositories
 │   │   │   │   ├── service/     # ImportService, FileDiscoveryService
 │   │   │   │   ├── format/      # InputProfileType enum, BankplCsvParser, PaypalCsvParser,
@@ -148,4 +148,6 @@ docker-compose.yml               # Orchestrates postgres + 3 services + frontend
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|--------------------------------------|
 | Shared PostgreSQL schema (all three services read/write the same `public` schema) | Eliminates cross-service HTTP calls for read-only cross-domain queries (e.g., handoff-service checking payment validation status and match status before writing a handoff record) | Per-service schema isolation would require REST federation endpoints for every cross-domain read — at minimum 2–3 additional endpoints and retry logic per handoff eligibility check. Excessive overhead for a prototype with one operator and no concurrency requirement. Constitution §IV explicitly permits this exception for prototypes when documented. |
+
+Table ownership remains strict within the shared schema: each table has a single owning service, while cross-service access is limited to documented read-only queries where explicitly stated.
 

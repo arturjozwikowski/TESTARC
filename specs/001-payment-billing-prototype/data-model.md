@@ -207,6 +207,7 @@ CREATE INDEX idx_handoff_req_at   ON handoff_requests(requested_at DESC);
 
 **Field notes**:
 - All attempts are recorded — including ineligible ones — to provide full audit history (FR-010, FR-014).
+- Repeated handoff attempts are persisted as separate audit records.
 - `execution_status = 'SKIPPED'` for ineligible requests where no file generation was attempted.
 - `output_file_id` is populated only when `execution_status = 'SUCCESS'`.
 
@@ -235,6 +236,7 @@ CREATE INDEX idx_output_files_created ON output_files(created_at DESC);
 ```
 
 **Field notes**:
+- At most one successful output file should exist per payment from a business perspective, even though the technical relationship remains flexible for audit-safe persistence.
 - `file_path` has a unique constraint — no two output records can point to the same physical file.
 - `generation_message` stores I/O error details when `generation_result = 'FAILED'`.
 - File name pattern: `{payment_id}_{yyyyMMddHHmmss}.json` (see research.md §4).
@@ -338,4 +340,4 @@ In the shared-schema prototype, services may read tables they do not own:
 - handoff-service reads `imported_payments` and `payment_match_results` (read-only) to evaluate eligibility.
 - All services write to `application_logs`.
 
-No service may write to a table it does not own (this is a soft convention enforced at code review, not by DB-level permissions in the prototype). When migrating to per-service schemas, these cross-service reads become REST API calls.
+No service may write to a table it does not own. Cross-service access within the shared schema is restricted to documented read-only queries outside the owning service. When migrating to per-service schemas, these cross-service reads become REST API calls.

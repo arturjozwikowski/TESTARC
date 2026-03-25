@@ -3,7 +3,7 @@
 ## Core Principles
 
 ### I. Service Independence
-Each microservice must be independently deployable, testable, and scalable. Services communicate exclusively via REST APIs (JSON) with versioned contracts. No shared libraries between services except common DTOs and schemas.
+Each microservice must be independently deployable, testable, and scalable. Frontend-to-service communication uses versioned REST APIs (JSON). In production-oriented designs, inter-service communication should use versioned REST APIs. In this prototype, documented read-only cross-service coordination through a shared PostgreSQL schema is permitted when it reduces implementation overhead and does not require shared business-logic libraries. No shared libraries between services except common DTOs and schemas.
 
 ### II. API-First Design
 Every service exposes REST endpoints with clear contracts (OpenAPI/Swagger). Request/response in JSON format. All service-to-service communication must be documented and versioned. Breaking changes require major version increment.
@@ -12,7 +12,7 @@ Every service exposes REST endpoints with clear contracts (OpenAPI/Swagger). Req
 Integration tests required for: database operations, inter-service REST calls, repository patterns. TDD workflow: tests written → approved → fail → implement.
 
 ### IV. Database Isolation
-Preferred model is per-service PostgreSQL schema ownership, but shared schema between multiple microservices is allowed in this prototype when it reduces implementation overhead. Any shared schema usage must be explicitly documented, and migrations must remain backward compatible.
+Preferred model is per-service PostgreSQL schema ownership, but shared schema between multiple microservices is allowed in this prototype when it reduces implementation overhead. Any shared schema usage must be explicitly documented, read/write ownership must be defined per table, and migrations must remain backward compatible.
 
 ### V. Observability & Reliability
 Structured logging (JSON format) with request tracing IDs. All services log to stdout. Frontend error boundaries required. Graceful degradation when services unavailable. Health check endpoint on every service (/actuator/health for Spring).

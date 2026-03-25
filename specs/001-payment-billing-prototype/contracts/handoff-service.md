@@ -22,6 +22,8 @@ All IDs are UUIDs. All timestamps are ISO 8601 UTC.
 
 Request handoff of a specified payment to the billing system. Eligibility is evaluated before file generation. Ineligible requests are recorded but no output file is generated.
 
+If the payment was already handed off successfully, the service records a new ineligible handoff attempt for audit history, returns 422 Unprocessable Entity, and does not generate a new output file.
+
 **Request body**:
 ```json
 {
@@ -57,7 +59,8 @@ Request handoff of a specified payment to the billing system. Eligibility is eva
   "reasons": [
     "Payment has not passed validation (status: INVALID)",
     "Payment is not matched to a billing account (match status: UNMATCHED)"
-  ]
+  ],
+  "executionStatus": "SKIPPED"
 }
 ```
 
