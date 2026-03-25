@@ -5,6 +5,12 @@
 **Status**: Draft  
 **Input**: User description: "Prototype web application for loading payments from files, validating and matching them to billing accounts, and handing selected payments off to a billing system"
 
+## Clarifications
+
+### Session 2026-03-25
+
+- Q: Should `AMBIGUOUS` matching be treated as a normal business outcome or only as an exceptional data-integrity case? → A: `AMBIGUOUS` is a normal business outcome for matching and may occur during ordinary operation.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Import and review payment files (Priority: P1)
@@ -33,7 +39,7 @@ As an operator, I want to manage billing accounts and run payment-to-account ver
 
 **Acceptance Scenarios**:
 
-1. **Given** imported payments and billing accounts exist, **When** verification is executed, **Then** each payment is marked as matched or unmatched with an explicit reason.
+1. **Given** imported payments and billing accounts exist, **When** verification is executed, **Then** each payment is marked as matched, unmatched, or ambiguous with an explicit reason.
 2. **Given** billing account data is modified, **When** verification is re-run, **Then** match outcomes are recalculated and updated for impacted payments.
 
 ---
@@ -92,6 +98,7 @@ As an operator, I want to review application logs and processing history so that
 - **FR-007**: System MUST validate imported payment records and store validation outcomes per record.
 - **FR-008**: System MUST provide a page for creating, updating, viewing, and removing billing account records.
 - **FR-009**: System MUST evaluate relationships between stored payments and billing account records and persist match status for each payment.
+- **FR-009A**: System MUST persist one of three match outcomes for each evaluated payment: MATCHED, UNMATCHED, or AMBIGUOUS, with an explicit reason for the assigned outcome.
 - **FR-010**: System MUST provide payment detail view with current status, validation results, account match information, and handoff history.
 - **FR-011**: System MUST allow an operator to request handoff of a selected eligible payment from payment detail view.
 - **FR-012**: System MUST generate a dedicated local output file containing selected payment data when handoff is requested.
@@ -110,7 +117,7 @@ As an operator, I want to review application logs and processing history so that
 - **Input Format Profile**: One of three supported CSV parsing and conversion rule sets selected from file directory path: BANKPL, PAYPAL, or CUSTCAN.
 - **Imported Payment**: Single payment record loaded from input file, with source-profile-specific identifiers, payer data, amount, optional currency, payment date, validation status, and lifecycle status.
 - **Billing Account**: Business account used by billing, with unique account identifier, unique IBAN, unique tax identifier, status, and descriptive customer data.
-- **Payment Match Result**: Relationship result linking a payment to a billing account or describing why no valid match was found.
+- **Payment Match Result**: Relationship result linking a payment to a billing account or describing why no valid or unique match was found, including MATCHED, UNMATCHED, or AMBIGUOUS status.
 - **Handoff Request**: Operator-triggered request to pass one payment forward, with request timestamp, eligibility result, and execution status.
 - **Output File**: Dedicated local file generated for handoff, with file location, creation timestamp, related payment identifier, and generation result.
 - **Application Log Entry**: Time-ordered event record describing operations, outcomes, and diagnostic context.

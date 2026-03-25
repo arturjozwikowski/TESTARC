@@ -5,11 +5,11 @@
 
 ## Summary
 
-Prototype web application for loading payment files from local folders using three CSV column profiles (BANKPL, PAYPAL, CUSTCAN), converting and validating them into a normalized database structure, matching payments to billing accounts via unique account identifiers, IBANs, or tax identifiers, and generating local output files representing billing handoff. Three independently deployable Spring Boot microservices (import, matching, handoff) expose REST APIs to the React/TypeScript frontend. In this prototype, cross-service domain coordination is performed through a documented shared PostgreSQL schema instead of inter-service REST calls. Operators use the browser UI to trigger all processing steps and monitor outcomes.
+Prototype web application for loading payment files from local folders using three CSV column profiles (BANKPL, PAYPAL, CUSTCAN), converting and validating them into a normalized database structure, matching payments to billing accounts with explicit `MATCHED`, `UNMATCHED`, and `AMBIGUOUS` outcomes, and generating local output files representing billing handoff. Three independently deployable Spring Boot microservices (import, matching, handoff) expose REST APIs to the React frontend. In this prototype, cross-service domain coordination is performed through a documented shared PostgreSQL schema instead of inter-service REST calls. Operators use the browser UI to trigger all processing steps and monitor outcomes.
 
 ## Technical Context
 
-**Language/Version**: Java 21 (backend microservices); TypeScript 5.x / Node.js 20 LTS (React frontend)  
+**Language/Version**: Java 21 (backend microservices); TypeScript 5.x / Node.js 20 LTS (React frontend, chosen as the implementation language for the web UI)  
 **Primary Dependencies**: Spring Boot 3.x, Spring Data JPA (Hibernate 6), Spring Web MVC, Spring Retry 3.x, OpenCSV 5.x, Jackson 2.x, Flyway 10.x, HikariCP; React 18, React Router 6, Axios, Vite 5  
 **Storage**: PostgreSQL 14+ (shared schema `public`, database `payment_billing_db`); local filesystem for input files (`/data/input/`) and output files (`/data/output/`)  
 **Testing**: JUnit 5, Spring Boot Test, Testcontainers (PostgreSQL), MockMvc; Jest, React Testing Library  

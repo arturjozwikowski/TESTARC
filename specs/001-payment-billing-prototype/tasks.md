@@ -81,13 +81,13 @@
 ### Tests for User Story 2
 
 - [ ] T023 [P] [US2] Add matching-service contract tests for billing account CRUD and match result endpoints in `services/matching-service/src/test/java/com/prototype/matchingservice/api/BillingAccountControllerContractTest.java` and `services/matching-service/src/test/java/com/prototype/matchingservice/api/MatchingControllerContractTest.java`
-- [ ] T024 [P] [US2] Add matching-service integration tests for BANKPL, PAYPAL, and CUSTCAN matching rules, including normalization-collision handling as `AMBIGUOUS`, in `services/matching-service/src/test/java/com/prototype/matchingservice/integration/MatchingServiceIntegrationTest.java`
+- [ ] T024 [P] [US2] Add matching-service integration tests for BANKPL, PAYPAL, and CUSTCAN matching rules, including ordinary `AMBIGUOUS` outcomes when more than one billing account satisfies the configured matching conditions, in `services/matching-service/src/test/java/com/prototype/matchingservice/integration/MatchingServiceIntegrationTest.java`
 - [ ] T025 [P] [US2] Add frontend tests for billing account management and match-status rendering in `frontend/src/pages/__tests__/BillingAccountsPage.test.tsx` and `frontend/src/pages/__tests__/FileDetailsMatchStatus.test.tsx`
 
 ### Implementation for User Story 2
 
 - [ ] T026 [P] [US2] Create matching domain entities and repositories in `services/matching-service/src/main/java/com/prototype/matchingservice/domain/BillingAccount.java`, `services/matching-service/src/main/java/com/prototype/matchingservice/domain/PaymentMatchResult.java`, `services/matching-service/src/main/java/com/prototype/matchingservice/domain/BillingAccountRepository.java`, and `services/matching-service/src/main/java/com/prototype/matchingservice/domain/PaymentMatchResultRepository.java`
-- [ ] T027 [US2] Implement profile-aware matching logic, including handling of data-integrity or normalization collisions as `AMBIGUOUS`, in `services/matching-service/src/main/java/com/prototype/matchingservice/service/MatchingEngine.java`
+- [ ] T027 [US2] Implement profile-aware matching logic, including ordinary `AMBIGUOUS` outcomes when more than one billing account satisfies the configured matching conditions, in `services/matching-service/src/main/java/com/prototype/matchingservice/service/MatchingEngine.java`
 - [ ] T028 [US2] Implement billing account CRUD and matching orchestration in `services/matching-service/src/main/java/com/prototype/matchingservice/service/BillingAccountService.java` and `services/matching-service/src/main/java/com/prototype/matchingservice/service/MatchingService.java`
 - [ ] T029 [US2] Implement billing account and matching REST endpoints in `services/matching-service/src/main/java/com/prototype/matchingservice/api/BillingAccountController.java` and `services/matching-service/src/main/java/com/prototype/matchingservice/api/MatchingController.java`
 - [ ] T030 [US2] Implement billing account UI and matching actions in `frontend/src/pages/BillingAccountsPage.tsx`, `frontend/src/services/matchingApi.ts`, and `frontend/src/types/matching.ts`
@@ -227,8 +227,8 @@ Task: "Implement output file generation in services/handoff-service/src/main/jav
 ## Parallel Example: User Story 4
 
 ```bash
-Task: "Add logs endpoint contract in specs/001-payment-billing-prototype/contracts/import-service.md"
-Task: "Add backend log tests in services/import-service/src/test/java/com/prototype/importservice/api/LogsControllerContractTest.java and services/import-service/src/test/java/com/prototype/importservice/integration/ApplicationLogsIntegrationTest.java"
+Task: "Add logs contract tests in services/import-service/src/test/java/com/prototype/importservice/api/LogsControllerContractTest.java"
+Task: "Add backend log integration tests in services/import-service/src/test/java/com/prototype/importservice/integration/ApplicationLogsIntegrationTest.java"
 Task: "Add frontend tests in frontend/src/pages/__tests__/LogsPage.test.tsx"
 ```
 

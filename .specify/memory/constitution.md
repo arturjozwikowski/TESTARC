@@ -1,3 +1,18 @@
+<!--
+Sync Impact Report
+- Version change: 1.0.0 -> 1.0.1
+- Modified principles:
+	- I. Service Independence (clarified prototype shared-schema exception)
+- Added sections:
+	- None
+- Removed sections:
+	- None
+- Templates requiring updates:
+	- ✅ No template changes required; current templates consume constitution generically
+- Follow-up TODOs:
+	- None
+-->
+
 # Microservices Application Constitution
 
 ## Core Principles
@@ -35,7 +50,7 @@ Structured logging (JSON format) with request tracing IDs. All services log to s
 - API Gateway remains optional for local routing on localhost.
 
 ### Communication Layer
-- All inter-service HTTP calls must include retry logic (max 3 retries, 1s backoff)
+- If inter-service HTTP calls are introduced, they must include retry logic (max 3 retries, 1s backoff)
 - Request timeouts: 5s for inter-service, 30s for frontend
 - CORS enabled only for localhost:3000 (React frontend) on backend ports
 
@@ -48,9 +63,22 @@ localhost:5432 - PostgreSQL (or containerized)
 ```
 
 ## Governance
-Constitution supersedes all individual service decisions. Amendments require documentation and timestamp updates. All PRs must verify:
+Constitution supersedes all individual service decisions.
+
+Amendment procedure:
+- Any principle or governance change must be documented in this file.
+- Ratification date remains the original adoption date.
+- Last amended date must be updated on every accepted change.
+- Versioning follows semantic versioning for governance changes:
+	- MAJOR: incompatible principle removals or redefinitions
+	- MINOR: new principle or materially expanded governance requirements
+	- PATCH: clarifications, wording fixes, and non-semantic refinements
+
+Compliance review expectations for all PRs and planning outputs:
 - API contract compliance (version-safe)
 - Database strategy compliance (per-service schema preferred, shared schema allowed when documented)
+- Shared-schema ownership compliance (single owning service per table; cross-service reads documented; no cross-service writes)
+- Runtime scope compliance (localhost prototype, no authentication/login unless constitution is amended)
 - Security: no credentials in code, env vars for sensitive config
 
-**Version**: 1.0.0 | **Ratified**: 2026-03-25 | **Last Amended**: 2026-03-25
+**Version**: 1.0.1 | **Ratified**: 2026-03-25 | **Last Amended**: 2026-03-25

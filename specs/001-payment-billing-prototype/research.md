@@ -91,7 +91,7 @@ Detection logic in `FileDiscoveryService`:
 
 ### Decision
 
-Deterministic profile-aware matching using the identifier available in the imported payment:
+Deterministic profile-aware matching using the identifier available in the imported payment, while surfacing `AMBIGUOUS` as a supported business outcome whenever more than one billing account satisfies the configured rule set for a payment:
 
 - **BANKPL**: compare `imported_payments.payer_account_id` to `billing_accounts.account_identifier` using exact trimmed comparison.
 - **PAYPAL**: compare normalized `imported_payments.payer_iban` to normalized `billing_accounts.iban` using uppercase and whitespace removal.
@@ -103,7 +103,7 @@ Deterministic profile-aware matching using the identifier available in the impor
 |----------------|---------------------|---------|---------------|
 | BANKPL / PAYPAL / CUSTCAN | Exactly 1 active account | `MATCHED` | `"Matched on {identifierType}: {identifierValue}"` |
 | BANKPL / PAYPAL / CUSTCAN | 0 active accounts | `UNMATCHED` | `"No billing account found for {identifierType}: {identifierValue}"` |
-| BANKPL / PAYPAL / CUSTCAN | > 1 active accounts after normalization or data-integrity violation | `AMBIGUOUS` | `"Multiple billing accounts match {identifierType}: {identifierValue} — count: {n}"` |
+| BANKPL / PAYPAL / CUSTCAN | > 1 active accounts satisfying the configured matching rule set | `AMBIGUOUS` | `"Multiple billing accounts match {identifierType}: {identifierValue} — count: {n}"` |
 
 **Re-run behaviour**: When matching is re-executed, existing `payment_match_results` rows for affected payments are updated (upsert on `payment_id`). The `imported_payments.lifecycle_status` is also updated to reflect the new outcome.
 
@@ -111,7 +111,7 @@ Deterministic profile-aware matching using the identifier available in the impor
 
 - Each source profile exposes a different business identifier, so profile-aware matching avoids lossy normalization into a single overloaded field.
 - Exact or normalized-equality matching is deterministic and auditable for prototype operation.
-- Explicit `AMBIGUOUS` status (not a silent first-match) exposes normalization collisions or data-integrity issues to the operator.
+- Explicit `AMBIGUOUS` status (not a silent first-match) exposes ordinary business cases where more than one billing account satisfies the configured matching conditions and requires operator review.
 
 ### Alternatives Considered
 
@@ -253,7 +253,7 @@ If any rule fails, the handoff-service returns HTTP 422 with a structured JSON b
 | 4 | Content does not match folder profile | Parser throws `FormatParseException`; entire file marked `import_status = 'FAILED'`; `input_files.error_message` populated; HTTP 422 returned to UI |
 | 5 | Mixed valid/invalid records | Partial-success: valid records inserted `validation_status = 'VALID'`; invalid records inserted `validation_status = 'INVALID'` + reason; `import_status = 'COMPLETED_PARTIAL'` (FR-018) |
 | 6 | Billing account list empty at match time | Matching runs — all payments receive `UNMATCHED` with reason `"No billing accounts configured in system"`; operation completes without error |
-| 7 | Payment matches multiple billing accounts | `AMBIGUOUS` status assigned; no account linked; `match_reason` lists all matching account identifiers; operator must resolve duplicate or normalization-collision data and re-run matching |
+| 7 | Payment matches multiple billing accounts | `AMBIGUOUS` status assigned; no account linked; `match_reason` lists all matching account identifiers; operator must resolve the ambiguity and re-run matching |
 | 8 | Handoff requested multiple times | Repeated handoff attempts are recorded for audit with `eligibility_result = 'INELIGIBLE'` and `execution_status = 'SKIPPED'`; no new output file is created; HTTP 422 is returned with a clear explanation |
 | 9 | Output directory unavailable / full | `OutputFileGenerator` catches `IOException`; `handoff_requests.execution_status = 'FAILED'`; `handoff_requests.eligibility_reason` stores I/O error message; HTTP 500 surfaced to UI with actionable message |
 
