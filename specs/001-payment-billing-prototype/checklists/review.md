@@ -8,69 +8,69 @@
 
 ## Requirement Completeness
 
-- [ ] CHK001 Are requirements defined for all four user stories, including import, matching, handoff, and logs, without leaving any major operator workflow implied rather than stated? [Completeness, Spec User Stories 1-4]
-- [ ] CHK002 Are the three CSV input profiles fully specified with enough detail to distinguish their required fields and expected conversion behaviour? [Completeness, Spec FR-003, Spec FR-005, Research §1]
-- [ ] CHK003 Are requirements defined for duplicate file import handling, including operator feedback and duplicate-record prevention? [Completeness, Spec FR-006A, Spec User Story 1]
-- [ ] CHK004 Are requirements defined for repeated handoff attempts, including audit behaviour and prevention of multiple successful output files? [Completeness, Spec FR-013A, Spec User Story 3]
-- [ ] CHK005 Are requirements defined for all persisted match outcomes, including `MATCHED`, `UNMATCHED`, and `AMBIGUOUS`? [Completeness, Spec FR-009A]
-- [ ] CHK006 Are application-log requirements complete enough to cover import, conversion, validation, matching, and handoff events across the full operator journey? [Completeness, Spec FR-014, Spec User Story 4]
+- [x] CHK001 Are requirements defined for all four user stories, including import, matching, handoff, and logs, without leaving any major operator workflow implied rather than stated? [Completeness, Spec User Stories 1-4]
+- [x] CHK002 Are the three CSV input profiles fully specified with enough detail to distinguish their required fields and expected conversion behaviour? [Completeness, Spec FR-003, Spec FR-005, Research §1]
+- [x] CHK003 Are requirements defined for duplicate file import handling, including operator feedback and duplicate-record prevention? [Completeness, Spec FR-006A, Spec User Story 1]
+- [x] CHK004 Are requirements defined for repeated handoff attempts, including audit behaviour and prevention of multiple successful output files? [Completeness, Spec FR-013A, Spec User Story 3]
+- [x] CHK005 Are requirements defined for all persisted match outcomes, including `MATCHED`, `UNMATCHED`, and `AMBIGUOUS`? [Completeness, Spec FR-009A]
+- [x] CHK006 Are application-log requirements complete enough to cover import, conversion, validation, matching, and handoff events across the full operator journey? [Completeness, Spec FR-014, Spec User Story 4]
 
 ## Requirement Clarity
 
-- [ ] CHK007 Is the rule for selecting a CSV profile from folder path explicit enough to avoid multiple possible interpretations of the same file location? [Clarity, Spec FR-004, Research §2]
-- [ ] CHK008 Is the phrase "selected eligible payment" defined clearly enough to know whether eligibility is evaluated from current persisted state rather than a cached or stale UI state? [Clarity, Spec FR-011, Spec FR-013, Research §6]
-- [ ] CHK009 Are the matching requirements clear about what makes a payment `AMBIGUOUS`, rather than relying on informal interpretation by implementers? [Clarity, Spec Clarifications 2026-03-25, Spec FR-009A, Research §3]
-- [ ] CHK010 Is the handoff requirement clear about the exact business result of a successful handoff, including status change, output file creation, and audit recording? [Clarity, Spec FR-012, Spec FR-013A, Spec User Story 3]
-- [ ] CHK011 Is the UI styling requirement specific enough to be reviewable, or does "modern and readable" still need measurable design criteria? [Ambiguity, Spec FR-017, Gap]
+- [x] CHK007 Is the rule for selecting a CSV profile from folder path explicit enough to avoid multiple possible interpretations of the same file location? [Clarity, Spec FR-004, Research §2]
+- [x] CHK008 Is the phrase "selected eligible payment" defined clearly enough to know whether eligibility is evaluated from current persisted state rather than a cached or stale UI state? [Clarity, Spec FR-011, Spec FR-013, Research §6]
+- [x] CHK009 Are the matching requirements clear about what makes a payment `AMBIGUOUS`, rather than relying on informal interpretation by implementers? [Clarity, Spec Clarifications 2026-03-25, Spec FR-009A, Research §3]
+- [x] CHK010 Is the handoff requirement clear about the exact business result of a successful handoff, including status change, output file creation, and audit recording? [Clarity, Spec FR-012, Spec FR-013A, Spec User Story 3]
+- [x] CHK011 Is the UI styling requirement specific enough to be reviewable, or does "modern and readable" still need measurable design criteria? [Ambiguity, Spec FR-017, Gap]
 
 ## Requirement Consistency
 
-- [ ] CHK012 Do the matching requirements remain consistent between the clarification entry, functional requirements, and research notes after the decision that `AMBIGUOUS` is a normal business outcome? [Consistency, Spec Clarifications 2026-03-25, Spec FR-009A, Research §3]
-- [ ] CHK013 Are duplicate-import rules consistent between the feature specification and the import-service contract? [Consistency, Spec FR-006A, Import Contract POST /files/{fileId}/import]
-- [ ] CHK014 Are repeated-handoff rules consistent between the feature specification, research notes, data model, and handoff contract? [Consistency, Spec FR-013A, Research §7, Data Model handoff_requests, Handoff Contract POST /handoffs]
-- [ ] CHK015 Are shared-database architectural requirements consistent between the constitution, plan, and traceability requirements in the spec? [Consistency, Constitution I/IV, Plan Summary, Spec FR-015A]
-- [ ] CHK016 Are frontend technology decisions consistent between the plan and the intended implementation direction, especially the explicit choice of React with TypeScript? [Consistency, Plan Technical Context, Tasks T004]
+- [x] CHK012 Do the matching requirements remain consistent between the clarification entry, functional requirements, and research notes after the decision that `AMBIGUOUS` is a normal business outcome? [Consistency, Spec Clarifications 2026-03-25, Spec FR-009A, Research §3]
+- [x] CHK013 Are duplicate-import rules consistent between the feature specification and the import-service contract? [Consistency, Spec FR-006A, Import Contract POST /files/{fileId}/import]
+- [x] CHK014 Are repeated-handoff rules consistent between the feature specification, research notes, data model, and handoff contract? [Consistency, Spec FR-013A, Research §7, Data Model handoff_requests, Handoff Contract POST /handoffs]
+- [x] CHK015 Are shared-database architectural requirements consistent between the constitution, plan, and traceability requirements in the spec? [Consistency, Constitution I/IV, Plan Summary, Spec FR-015A]
+- [x] CHK016 Are frontend technology decisions consistent between the plan and the intended implementation direction, especially the explicit choice of React with TypeScript? [Consistency, Plan Technical Context, Tasks T004]
 
 ## Acceptance Criteria Quality
 
-- [ ] CHK017 Are success criteria measurable for import, matching, handoff, and usability, rather than relying on subjective interpretation? [Acceptance Criteria, Spec SC-001 to SC-007]
-- [ ] CHK018 Can matching success be objectively reviewed from SC-007 without hidden assumptions about the construction of the prepared test dataset? [Measurability, Spec SC-007, Assumption]
-- [ ] CHK019 Are handoff success requirements measurable enough to distinguish business eligibility failures from technical file-generation failures? [Measurability, Spec SC-005, Spec FR-013, Research §6]
-- [ ] CHK020 Are logging requirements measurable enough to know whether the logs page provides sufficient operational traceability rather than merely displaying some events? [Measurability, Spec FR-014, Gap]
+- [x] CHK017 Are success criteria measurable for import, matching, handoff, and usability, rather than relying on subjective interpretation? [Acceptance Criteria, Spec SC-001 to SC-007]
+- [x] CHK018 Can matching success be objectively reviewed from SC-007 without hidden assumptions about the construction of the prepared test dataset? [Measurability, Spec SC-007, Assumption]
+- [x] CHK019 Are handoff success requirements measurable enough to distinguish business eligibility failures from technical file-generation failures? [Measurability, Spec SC-005, Spec FR-013, Research §6]
+- [x] CHK020 Are logging requirements measurable enough to know whether the logs page provides sufficient operational traceability rather than merely displaying some events? [Measurability, Spec FR-014, Gap]
 
 ## Scenario Coverage
 
-- [ ] CHK021 Are requirements defined for the primary happy path from file import through matching to handoff without requiring unstated business decisions in the middle of the flow? [Coverage, Spec User Stories 1-3]
-- [ ] CHK022 Are re-run scenarios covered for both matching and handoff, including what changes and what remains authoritative after a repeat action? [Coverage, Spec User Story 2 Scenario 2, Spec User Story 3 Scenario 3]
-- [ ] CHK023 Are requirements defined for the operator workflow when a payment becomes `AMBIGUOUS`, including what the user is expected to do next? [Coverage, Spec FR-009A, Spec Edge Cases, Gap]
-- [ ] CHK024 Are requirements defined for partial-success import batches in a way that covers both file-level status and record-level outcomes? [Coverage, Spec FR-018, Spec User Story 1 Scenario 2]
-- [ ] CHK025 Are requirements defined for traceability across the shared database when one business action spans multiple services and persisted records? [Coverage, Spec FR-015A, Plan Summary, Data Model Notes]
+- [x] CHK021 Are requirements defined for the primary happy path from file import through matching to handoff without requiring unstated business decisions in the middle of the flow? [Coverage, Spec User Stories 1-3]
+- [x] CHK022 Are re-run scenarios covered for both matching and handoff, including what changes and what remains authoritative after a repeat action? [Coverage, Spec User Story 2 Scenario 2, Spec User Story 3 Scenario 3]
+- [x] CHK023 Are requirements defined for the operator workflow when a payment becomes `AMBIGUOUS`, including what the user is expected to do next? [Coverage, Spec FR-009A, Spec Edge Cases, Gap]
+- [x] CHK024 Are requirements defined for partial-success import batches in a way that covers both file-level status and record-level outcomes? [Coverage, Spec FR-018, Spec User Story 1 Scenario 2]
+- [x] CHK025 Are requirements defined for traceability across the shared database when one business action spans multiple services and persisted records? [Coverage, Spec FR-015A, Plan Summary, Data Model Notes]
 
 ## Edge Case Coverage
 
-- [ ] CHK026 Are all listed edge cases backed by explicit behavioural requirements, rather than remaining as an unimplemented checklist of concerns? [Edge Case, Spec Edge Cases]
-- [ ] CHK027 Is the behaviour for an empty or headers-only file fully specified, including final file status, record counts, and operator messaging? [Edge Case, Spec Edge Cases, Research §7]
-- [ ] CHK028 Is the behaviour for a folder-path/profile mismatch distinguished clearly from malformed content inside an otherwise valid profile path? [Edge Case, Spec Edge Cases, Spec FR-004, Spec FR-005]
-- [ ] CHK029 Is the "one payment matches more than one billing account" case specified clearly enough to avoid conflicting implementations of `AMBIGUOUS`? [Edge Case, Spec Edge Cases, Spec FR-009A]
-- [ ] CHK030 Is the output-directory failure case specified clearly enough to distinguish retryable technical failure from permanent business ineligibility? [Edge Case, Spec Edge Cases, Research §7]
+- [x] CHK026 Are all listed edge cases backed by explicit behavioural requirements, rather than remaining as an unimplemented checklist of concerns? [Edge Case, Spec Edge Cases]
+- [x] CHK027 Is the behaviour for an empty or headers-only file fully specified, including final file status, record counts, and operator messaging? [Edge Case, Spec Edge Cases, Research §7]
+- [x] CHK028 Is the behaviour for a folder-path/profile mismatch distinguished clearly from malformed content inside an otherwise valid profile path? [Edge Case, Spec Edge Cases, Spec FR-004, Spec FR-005]
+- [x] CHK029 Is the "one payment matches more than one billing account" case specified clearly enough to avoid conflicting implementations of `AMBIGUOUS`? [Edge Case, Spec Edge Cases, Spec FR-009A]
+- [x] CHK030 Is the output-directory failure case specified clearly enough to distinguish retryable technical failure from permanent business ineligibility? [Edge Case, Spec Edge Cases, Research §7]
 
 ## Non-Functional Requirements
 
-- [ ] CHK031 Are responsiveness requirements for the web UI defined strongly enough to evaluate whether the interface is truly ready for user operation on localhost? [Non-Functional, Plan Technical Context, Gap]
-- [ ] CHK032 Are observability requirements complete enough to justify the constitution's expectations for structured logging, trace IDs, and health endpoints? [Non-Functional, Constitution V, Plan Constitution Check]
-- [ ] CHK033 Are file-system requirements defined for local input and output storage with enough clarity to review deployment-time path configuration and operational constraints? [Non-Functional, Spec FR-015, Plan Storage, Research §2/§4]
+- [x] CHK031 Are responsiveness requirements for the web UI defined strongly enough to evaluate whether the interface is truly ready for user operation on localhost? [Non-Functional, Plan Technical Context, Gap]
+- [x] CHK032 Are observability requirements complete enough to justify the constitution's expectations for structured logging, trace IDs, and health endpoints? [Non-Functional, Constitution V, Plan Constitution Check]
+- [x] CHK033 Are file-system requirements defined for local input and output storage with enough clarity to review deployment-time path configuration and operational constraints? [Non-Functional, Spec FR-015, Plan Storage, Research §2/§4]
 
 ## Dependencies & Assumptions
 
-- [ ] CHK034 Are assumptions about desktop-only use, prototype scope, and lack of authentication clearly separated from actual product requirements? [Dependencies, Spec Assumptions]
-- [ ] CHK035 Are assumptions about billing-account uniqueness and matching inputs documented strongly enough to support the expected matching outcomes? [Assumption, Spec Billing Account Entity, Research §3]
-- [ ] CHK036 Are shared-schema ownership assumptions documented clearly enough to prevent implementers from writing across service boundaries by convenience? [Dependencies, Constitution IV, Plan Complexity Tracking, Data Model Notes]
+- [x] CHK034 Are assumptions about desktop-only use, prototype scope, and lack of authentication clearly separated from actual product requirements? [Dependencies, Spec Assumptions]
+- [x] CHK035 Are assumptions about billing-account uniqueness and matching inputs documented strongly enough to support the expected matching outcomes? [Assumption, Spec Billing Account Entity, Research §3]
+- [x] CHK036 Are shared-schema ownership assumptions documented clearly enough to prevent implementers from writing across service boundaries by convenience? [Dependencies, Constitution IV, Plan Complexity Tracking, Data Model Notes]
 
 ## Ambiguities & Conflicts
 
-- [ ] CHK037 Does the current documentation resolve how ordinary `AMBIGUOUS` outcomes can occur while billing accounts still carry unique account identifier, IBAN, and tax identifier fields? [Conflict, Spec Clarifications 2026-03-25, Spec Billing Account Entity, Research §3]
-- [ ] CHK038 Are there any remaining undefined operator actions for resolving `AMBIGUOUS` matches, or is that flow still left to implementation judgment? [Ambiguity, Spec Edge Cases, Gap]
-- [ ] CHK039 Are requirement references sufficiently traceable from spec to plan, research, contracts, and tasks for the highest-risk behaviours: duplicate import, `AMBIGUOUS` matching, repeated handoff, and logs? [Traceability, Spec FR-006A, Spec FR-009A, Spec FR-013A, Spec FR-014]
+- [x] CHK037 Does the current documentation resolve how ordinary `AMBIGUOUS` outcomes can occur while billing accounts still carry unique account identifier, IBAN, and tax identifier fields? [Conflict, Spec Clarifications 2026-03-25, Spec Billing Account Entity, Research §3]
+- [x] CHK038 Are there any remaining undefined operator actions for resolving `AMBIGUOUS` matches, or is that flow still left to implementation judgment? [Ambiguity, Spec Edge Cases, Gap]
+- [x] CHK039 Are requirement references sufficiently traceable from spec to plan, research, contracts, and tasks for the highest-risk behaviours: duplicate import, `AMBIGUOUS` matching, repeated handoff, and logs? [Traceability, Spec FR-006A, Spec FR-009A, Spec FR-013A, Spec FR-014]
 
 ## Notes
 
