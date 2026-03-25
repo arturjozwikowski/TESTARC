@@ -5,7 +5,7 @@
 
 ## Summary
 
-Prototype web application for loading payment files from local folders using three CSV column profiles (BANKPL, PAYPAL, CUSTCAN), converting and validating them into a normalized database structure, matching payments to billing accounts with explicit `MATCHED`, `UNMATCHED`, and `AMBIGUOUS` outcomes, and generating local output files representing billing handoff. Three independently deployable Spring Boot microservices (import, matching, handoff) expose REST APIs to the React frontend. In this prototype, cross-service domain coordination is performed through a documented shared PostgreSQL schema instead of inter-service REST calls. Operators use the browser UI to trigger all processing steps and monitor outcomes.
+Prototype web application for loading payment files from local folders using three CSV column profiles (BANKPL, PAYPAL, CUSTCAN), converting and validating them into a normalized database structure, matching payments to billing accounts with explicit `MATCHED`, `UNMATCHED`, and `AMBIGUOUS` outcomes, and generating local output files representing billing handoff. Three independently deployable Spring Boot microservices (import, matching, handoff) expose REST APIs to the React frontend. In this prototype, cross-service domain coordination is performed through a documented shared PostgreSQL schema instead of inter-service REST calls. The matching design starts with deterministic identifier-based rules and must remain extensible for additional algorithms that may yield multiple valid billing-account candidates. Operators use the browser UI to trigger all processing steps and monitor outcomes.
 
 ## Technical Context
 

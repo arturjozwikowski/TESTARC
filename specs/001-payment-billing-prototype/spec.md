@@ -10,6 +10,7 @@
 ### Session 2026-03-25
 
 - Q: Should `AMBIGUOUS` matching be treated as a normal business outcome or only as an exceptional data-integrity case? → A: `AMBIGUOUS` is a normal business outcome for matching and may occur during ordinary operation.
+- Q: How can ordinary `AMBIGUOUS` occur if billing accounts keep unique identifiers? → A: The matching design must allow additional current or future matching algorithms beyond unique identifier equality, and these algorithms may yield more than one valid billing-account candidate for a payment.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -98,7 +99,7 @@ As an operator, I want to review application logs and processing history so that
 - **FR-007**: System MUST validate imported payment records and store validation outcomes per record.
 - **FR-008**: System MUST provide a page for creating, updating, viewing, and removing billing account records.
 - **FR-009**: System MUST evaluate relationships between stored payments and billing account records and persist match status for each payment.
-- **FR-009A**: System MUST persist one of three match outcomes for each evaluated payment: MATCHED, UNMATCHED, or AMBIGUOUS, with an explicit reason for the assigned outcome.
+- **FR-009A**: System MUST persist one of three match outcomes for each evaluated payment: MATCHED, UNMATCHED, or AMBIGUOUS, with an explicit reason for the assigned outcome, including outcomes produced by additional configured matching algorithms beyond unique identifier equality.
 - **FR-010**: System MUST provide payment detail view with current status, validation results, account match information, and handoff history.
 - **FR-011**: System MUST allow an operator to request handoff of a selected eligible payment from payment detail view.
 - **FR-012**: System MUST generate a dedicated local output file containing selected payment data when handoff is requested.
@@ -116,7 +117,7 @@ As an operator, I want to review application logs and processing history so that
 - **Input File**: Local source CSV file prepared for import, with attributes such as file name, directory path, detected profile type, import status, and import timestamp.
 - **Input Format Profile**: One of three supported CSV parsing and conversion rule sets selected from file directory path: BANKPL, PAYPAL, or CUSTCAN.
 - **Imported Payment**: Single payment record loaded from input file, with source-profile-specific identifiers, payer data, amount, optional currency, payment date, validation status, and lifecycle status.
-- **Billing Account**: Business account used by billing, with unique account identifier, unique IBAN, unique tax identifier, status, and descriptive customer data.
+- **Billing Account**: Business account used by billing, with unique account identifier, unique IBAN, unique tax identifier, status, and descriptive customer data. Additional matching algorithms may also evaluate non-unique business attributes when configured.
 - **Payment Match Result**: Relationship result linking a payment to a billing account or describing why no valid or unique match was found, including MATCHED, UNMATCHED, or AMBIGUOUS status.
 - **Handoff Request**: Operator-triggered request to pass one payment forward, with request timestamp, eligibility result, and execution status.
 - **Output File**: Dedicated local file generated for handoff, with file location, creation timestamp, related payment identifier, and generation result.

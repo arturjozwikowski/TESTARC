@@ -107,6 +107,7 @@
 - [ ] T031 [P] [US3] Add handoff-service contract tests for handoff, eligibility, and output file endpoints in `services/handoff-service/src/test/java/com/prototype/handoffservice/api/HandoffControllerContractTest.java` and `services/handoff-service/src/test/java/com/prototype/handoffservice/api/OutputFilesControllerContractTest.java`
 - [ ] T032 [P] [US3] Add handoff-service integration tests for eligibility rules, duplicate handoff prevention, and output file generation in `services/handoff-service/src/test/java/com/prototype/handoffservice/integration/HandoffServiceIntegrationTest.java`
 - [ ] T033 [P] [US3] Add frontend tests for payment handoff actions and status feedback in `frontend/src/pages/__tests__/PaymentDetailsPage.test.tsx`
+- [ ] T033A [P] [US3] Add frontend tests for payment details rendering of validation results, match reason, and handoff history in `frontend/src/pages/__tests__/PaymentDetailsPage.test.tsx`
 
 ### Implementation for User Story 3
 
@@ -116,6 +117,7 @@
 - [ ] T036 [US3] Implement output file generation in `services/handoff-service/src/main/java/com/prototype/handoffservice/service/OutputFileGenerator.java` and `services/handoff-service/src/main/java/com/prototype/handoffservice/config/OutputPathConfig.java`
 - [ ] T037 [US3] Implement handoff REST endpoints in `services/handoff-service/src/main/java/com/prototype/handoffservice/api/HandoffController.java`, `services/handoff-service/src/main/java/com/prototype/handoffservice/api/OutputFilesController.java`, and `services/handoff-service/src/main/java/com/prototype/handoffservice/api/EligibilityController.java`
 - [ ] T038 [US3] Implement payment detail handoff workflow in `frontend/src/pages/PaymentDetailsPage.tsx`, `frontend/src/services/handoffApi.ts`, and `frontend/src/types/handoff.ts`
+- [ ] T038A [US3] Implement payment details data loading and rendering for validation results, match outcome reason, and handoff history in `frontend/src/pages/PaymentDetailsPage.tsx`, `frontend/src/services/importApi.ts`, `frontend/src/services/matchingApi.ts`, `frontend/src/services/handoffApi.ts`, and related `frontend/src/types/`
 
 **Checkpoint**: User Stories 1, 2, and 3 should support the complete business flow from file import to billing handoff.
 
@@ -152,6 +154,7 @@
 - [ ] T047 [P] Polish responsive theme and accessibility across `frontend/src/components/`, `frontend/src/pages/`, and `frontend/src/index.css`
 - [ ] T048 Update runbook and sample data guidance in `specs/001-payment-billing-prototype/quickstart.md`
 - [ ] T049 Run end-to-end quickstart validation against `docker-compose.yml` and `specs/001-payment-billing-prototype/quickstart.md`
+- [ ] T049A Add end-to-end traceability validation from source file to imported payment, match result, handoff attempt, output file, and logs in `specs/001-payment-billing-prototype/quickstart.md` and supporting integration test coverage under `services/*/src/test/java/`
 
 ---
 
