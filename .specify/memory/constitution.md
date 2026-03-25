@@ -1,50 +1,56 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Microservices Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Service Independence
+Each microservice must be independently deployable, testable, and scalable. Services communicate exclusively via REST APIs (JSON) with versioned contracts. No shared libraries between services except common DTOs and schemas.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. API-First Design
+Every service exposes REST endpoints with clear contracts (OpenAPI/Swagger). Request/response in JSON format. All service-to-service communication must be documented and versioned. Breaking changes require major version increment.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Test-First (NON-NEGOTIABLE)
+Integration tests required for: database operations, inter-service REST calls, repository patterns. TDD workflow: tests written → approved → fail → implement.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Database Isolation
+Preferred model is per-service PostgreSQL schema ownership, but shared schema between multiple microservices is allowed in this prototype when it reduces implementation overhead. Any shared schema usage must be explicitly documented, and migrations must remain backward compatible.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Observability & Reliability
+Structured logging (JSON format) with request tracing IDs. All services log to stdout. Frontend error boundaries required. Graceful degradation when services unavailable. Health check endpoint on every service (/actuator/health for Spring).
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technology Stack
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- **Backend**: Java 21+, Spring Boot 3.x, Spring Data JPA, Spring Web
+- **Database**: PostgreSQL 14+ (separate schema preferred; shared schema allowed for prototype)
+- **Frontend**: React 18+, TypeScript, Axios/Fetch for API calls
+- **API Communication**: REST + JSON, lightweight connection pool suitable for prototype load
+- **Running Environment**: localhost development, Docker Compose for local orchestration
+- **Build Tools**: Maven (Java), npm/pnpm (React)
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Microservices Architecture
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Service Organization
+- Microservice boundaries are intentionally flexible at prototype stage.
+- Final service set is TBD and will be defined after initial domain discovery.
+- Authentication and user login are intentionally out of scope for this prototype.
+- API Gateway remains optional for local routing on localhost.
+
+### Communication Layer
+- All inter-service HTTP calls must include retry logic (max 3 retries, 1s backoff)
+- Request timeouts: 5s for inter-service, 30s for frontend
+- CORS enabled only for localhost:3000 (React frontend) on backend ports
+
+### Deployment Structure
+```
+localhost:8001 - Service A (Port)
+localhost:8002 - Service B (Port)
+localhost:3000 - React Frontend
+localhost:5432 - PostgreSQL (or containerized)
+```
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+Constitution supersedes all individual service decisions. Amendments require documentation and timestamp updates. All PRs must verify:
+- API contract compliance (version-safe)
+- Database strategy compliance (per-service schema preferred, shared schema allowed when documented)
+- Security: no credentials in code, env vars for sensitive config
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-03-25 | **Last Amended**: 2026-03-25
