@@ -17,7 +17,7 @@ As an operator, I want to browse local payment files, review their details, and 
 
 **Acceptance Scenarios**:
 
-1. **Given** a payment file is located in a configured source folder, **When** the operator starts import, **Then** the system determines one of three supported input formats from the folder path, converts file content to the internal structure, and stores valid payments in the database.
+1. **Given** a payment file is located in a configured source folder, **When** the operator starts import, **Then** the system determines one of three supported CSV input profiles from the folder path, converts the profile-specific column set to the internal structure, and stores valid payments in the database.
 2. **Given** a file contains both valid and invalid records, **When** import finishes, **Then** valid records are loaded, invalid records are rejected, and each rejected record includes a clear reason.
 
 ---
@@ -68,8 +68,8 @@ As an operator, I want to review application logs and processing history so that
 
 - The same input file is selected for import more than once.
 - A file is empty or contains only headers.
-- A file path does not map to any of the three configured input formats.
-- File content format does not match the format expected for its folder path.
+- A file path does not map to any of the three configured CSV input profiles.
+- File content does not match the column set expected for its folder path profile.
 - A file contains a mixture of valid and invalid records.
 - Billing account list is empty when verification is run.
 - A single payment satisfies matching conditions for more than one billing account.
@@ -82,9 +82,9 @@ As an operator, I want to review application logs and processing history so that
 
 - **FR-001**: System MUST provide a page listing locally available input files for payment import.
 - **FR-002**: System MUST provide file details showing payments found in a file and import outcomes for each payment.
-- **FR-003**: System MUST support exactly three input payment file formats for import.
-- **FR-004**: System MUST determine which input format rules to apply based on the local directory path of the selected input file.
-- **FR-005**: System MUST convert payment data from the detected input format into the database target structure before validation and persistence.
+- **FR-003**: System MUST support exactly three CSV-based input payment profiles for import: BANKPL, PAYPAL, and CUSTCAN.
+- **FR-004**: System MUST determine which CSV profile rules to apply based on the local directory path of the selected input file.
+- **FR-005**: System MUST convert payment data from the detected CSV profile column set into the database target structure before validation and persistence.
 - **FR-006**: System MUST allow an operator to trigger loading of payments from a selected local file into the database.
 - **FR-007**: System MUST validate imported payment records and store validation outcomes per record.
 - **FR-008**: System MUST provide a page for creating, updating, viewing, and removing billing account records.
@@ -101,10 +101,10 @@ As an operator, I want to review application logs and processing history so that
 
 ### Key Entities *(include if feature involves data)*
 
-- **Input File**: Local source file prepared for import, with attributes such as file name, directory path, detected format type, import status, and import timestamp.
-- **Input Format Profile**: One of three supported parsing and conversion rule sets selected from file directory path.
-- **Imported Payment**: Single payment record loaded from input file, with payer data, amount, currency, reference identifiers, validation status, and lifecycle status.
-- **Billing Account**: Business account used by billing, with account identifier, customer reference data, status, and matching attributes.
+- **Input File**: Local source CSV file prepared for import, with attributes such as file name, directory path, detected profile type, import status, and import timestamp.
+- **Input Format Profile**: One of three supported CSV parsing and conversion rule sets selected from file directory path: BANKPL, PAYPAL, or CUSTCAN.
+- **Imported Payment**: Single payment record loaded from input file, with source-profile-specific identifiers, payer data, amount, optional currency, payment date, validation status, and lifecycle status.
+- **Billing Account**: Business account used by billing, with unique account identifier, unique IBAN, unique tax identifier, status, and descriptive customer data.
 - **Payment Match Result**: Relationship result linking a payment to a billing account or describing why no valid match was found.
 - **Handoff Request**: Operator-triggered request to pass one payment forward, with request timestamp, eligibility result, and execution status.
 - **Output File**: Dedicated local file generated for handoff, with file location, creation timestamp, related payment identifier, and generation result.
@@ -116,7 +116,7 @@ As an operator, I want to review application logs and processing history so that
 
 - **SC-001**: In test runs, operators can complete end-to-end flow (import file, verify matching, request handoff for one payment) in under 10 minutes for a standard sample batch.
 - **SC-002**: At least 95% of valid payment records in provided sample files are successfully loaded and visible in payment views without manual data correction.
-- **SC-003**: For all three supported input formats, at least 95% of valid records are correctly converted into the target database structure.
+- **SC-003**: For all three supported CSV input profiles, at least 95% of valid records are correctly converted into the target database structure.
 - **SC-004**: For files containing mixed-quality records, 100% of invalid records are reported with a clear rejection reason visible in file details.
 - **SC-005**: At least 95% of eligible handoff requests result in a generated local output file linked to the correct payment record.
 - **SC-006**: In usability review, at least 80% of test operators report that the interface is clear and navigation between key pages is straightforward.
@@ -125,7 +125,7 @@ As an operator, I want to review application logs and processing history so that
 
 - The solution is a prototype intended for controlled internal use, not for production-grade reliability or compliance.
 - Operators use desktop web browsers; mobile-specific optimization is outside this scope.
-- Exactly three input format profiles are defined and mapped to known local folder paths before test execution.
+- Exactly three CSV input profiles are defined and mapped to known local folder paths before test execution.
 - Billing account data is maintained within this application and treated as the source for matching during prototype testing.
 - Billing system handoff is represented by generating local output files; direct online integration is out of scope for this feature.
 - Basic access control exists in the surrounding environment and is not specified as part of this feature.
